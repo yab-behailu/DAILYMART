@@ -1,0 +1,169 @@
+<?php require_once("../includes/db_connection.php"); ?>
+<?php require_once("../includes/session.php"); ?>
+<?php require_once("../includes/functions.php"); ?>
+<?php require_once("../includes/validation_functions.php");
+confirm_admin_logged_in()
+?>
+<?php
+$cat = find_all_Category_no_image();
+if (isset($_POST["submit"])) {
+
+    $type = trim($_POST["type"]);
+    $image = upload_image('image');
+    $user = $_SESSION["admin_id"];
+
+    create_slider($type,$image, $user);
+
+}
+include_once("header.php")
+?>
+<section role="main" class="content-body card-margin">
+    <header class="page-header">
+        <h2>Slider</h2>
+
+        <div class="right-wrapper text-right">
+            <ol class="breadcrumbs">
+                <li>
+                    <a href="index.php">
+                        <i class="fa fa-home"></i>
+                    </a>
+                </li>
+                <li><span>Slider</span></li>
+            </ol>
+
+        </div>
+    </header>
+
+    <!-- start: page -->
+    <div class="row">
+        <div class="col">
+            <section class="card">
+                <header class="card-header">
+
+                    <h2 class="card-title">Create Slider</h2>
+                </header>
+                <div class="card-body">
+                    <?php echo art_message(); ?>
+                    <form class="form-horizontal form-bordered" action="#" method="post" enctype='multipart/form-data'>
+
+                        <div class="form-group row">
+                            <label class="col-lg-2 control-label text-lg-right pt-2">Slider Type</label>
+
+                            <div class="col-lg-4">
+                                <select name="type" data-plugin-selectTwo class="form-control populate" required>
+                                    <option value="">Select Type</option>
+                                     <option value="Home Page">Home</option> 
+                                    <?php
+                                    while ($row = sqlsrv_fetch_array($cat, SQLSRV_FETCH_ASSOC)) {
+                                        ?>
+                                        <option
+                                            value="<?php echo $row["category_id"] ?>"><?php echo $row["title_en"] . "/ " . $row["title_am"]; ?></option>
+                                    <?php } ?>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <label class="col-lg-2 control-label text-lg-right pt-2">Slider Image</label>
+
+                            <div class="col-lg-4">
+                                <input type="file" name="image" class="form-control" required/>
+
+                            </div>
+                        </div>
+
+                        <div class="form-group row">
+                            <div class="col-lg-6">
+                                <a href="slider.php">
+                                    <button type="button" style="float: right" class="mb-1 mt-1 mr-1 btn btn-info">
+                                        Cancel
+                                    </button>
+                                </a>
+                                <input type="submit" name="submit" style="float: right"
+                                       class="mb-1 mt-1 mr-1 btn btn-success"
+                                       value="Create Slider">
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <br>
+                        <br>
+
+                    </form>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- end: page -->
+</section>
+</div>
+
+</section>
+
+<!-- Vendor -->
+<script src="vendor/jquery/jquery.js"></script>
+<script src="vendor/jquery-browser-mobile/jquery.browser.mobile.js"></script>
+<script src="vendor/jquery-cookie/jquery-cookie.js"></script>
+<script src="master/style-switcher/style.switcher.js"></script>
+<script src="vendor/popper/umd/popper.min.js"></script>
+<script src="vendor/bootstrap/js/bootstrap.js"></script>
+<script src="vendor/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+<script src="vendor/common/common.js"></script>
+<script src="vendor/nanoscroller/nanoscroller.js"></script>
+<script src="vendor/magnific-popup/jquery.magnific-popup.js"></script>
+<script src="vendor/jquery-placeholder/jquery-placeholder.js"></script>
+
+<!-- Specific Page Vendor -->
+<script src="vendor/jquery-ui/jquery-ui.js"></script>
+<script src="vendor/jqueryui-touch-punch/jqueryui-touch-punch.js"></script>
+<script src="vendor/select2/js/select2.js"></script>
+<script src="vendor/bootstrap-multiselect/bootstrap-multiselect.js"></script>
+<script src="vendor/jquery-maskedinput/jquery.maskedinput.js"></script>
+<script src="vendor/bootstrap-tagsinput/bootstrap-tagsinput.js"></script>
+<script src="vendor/bootstrap-colorpicker/js/bootstrap-colorpicker.js"></script>
+<script src="vendor/bootstrap-timepicker/bootstrap-timepicker.js"></script>
+<script src="vendor/fuelux/js/spinner.js"></script>
+<script src="vendor/dropzone/dropzone.js"></script>
+<script src="vendor/bootstrap-markdown/js/markdown.js"></script>
+<script src="vendor/bootstrap-markdown/js/to-markdown.js"></script>
+<script src="vendor/bootstrap-markdown/js/bootstrap-markdown.js"></script>
+<script src="vendor/codemirror/lib/codemirror-2.html"></script>
+<script src="vendor/codemirror/addon/selection/active-line.html"></script>
+<script src="vendor/codemirror/addon/edit/matchbrackets.html"></script>
+<script src="vendor/codemirror/mode/javascript/javascript.html"></script>
+<script src="vendor/codemirror/mode/xml/xml.html"></script>
+<script src="vendor/codemirror/mode/htmlmixed/htmlmixed.html"></script>
+<script src="vendor/codemirror/mode/css/css.html"></script>
+<script src="vendor/summernote/summernote-bs4.js"></script>
+<script src="vendor/bootstrap-maxlength/bootstrap-maxlength.js"></script>
+<script src="vendor/ios7-switch/ios7-switch.js"></script>
+
+<!-- Theme Base, Components and Settings -->
+<script src="js/theme.js"></script>
+
+<!-- Theme Custom -->
+<script src="js/custom.js"></script>
+
+<!-- Theme Initialization Files -->
+<script src="js/theme.init.js"></script>
+<!-- Analytics to Track Preview Website -->
+<script>          (function (i, s, o, g, r, a, m) {
+        i['GoogleAnalyticsObject'] = r;
+        i[r] = i[r] || function () {
+            (i[r].q = i[r].q || []).push(arguments)
+        }, i[r].l = 1 * new Date();
+        a = s.createElement(o), m = s.getElementsByTagName(o)[0];
+        a.async = 1;
+        a.src = g;
+        m.parentNode.insertBefore(a, m)
+    })(window, document, 'script', '../../../www.google-analytics.com/analytics.js', 'ga');
+    ga('create', 'UA-42715764-8', 'auto');
+    ga('send', 'pageview');        </script>
+<!-- Examples -->
+<script src="js/examples/examples.advanced.form.js"></script>
+
+
+</body>
+
+</html>
